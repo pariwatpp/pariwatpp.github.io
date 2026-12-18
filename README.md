@@ -126,14 +126,14 @@ footer {
 
 <section id="contact">
   <h2>Contact | ติดต่อ</h2>
-  <p>Email: ใส่อีเมลของคุณ</p>
-  <p>Phone: ใส่เบอร์โทรศัพท์ของคุณ</p>
+  <p>Email: Newpariwat.pp@gmail.com</p>
+  <p>Phone: 087-313-5123</p>
 </section>
 
 </main>
 
 <footer>
-  © 2026 Pariwat Popet | Personal Resume
+  © 2026 Pariwat Phophaet | Personal Resume
 </footer>
 
 </body>
