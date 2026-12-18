@@ -101,6 +101,7 @@ h2 {
   border-radius: 10px;
   background: #f3f5f8;
   border: 1px solid #e7edf3;
+  cursor: pointer;
 }
 .translation-gallery img {
   display: block;
@@ -117,6 +118,66 @@ h2 {
   color: #64748b;
   font-size: 13px;
   margin-top: 6px;
+}
+/* Image Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.94);
+  justify-content: center;
+  align-items: center;
+  padding: 60px 65px;
+}
+.lightbox.active {
+  display: flex;
+}
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 6px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.lightbox button {
+  position: absolute;
+  border: none;
+  background: rgba(255,255,255,0.16);
+  color: white;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lightbox button:hover {
+  background: rgba(255,255,255,0.3);
+}
+.lightbox-close {
+  top: 15px;
+  right: 18px;
+}
+.lightbox-prev {
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lightbox-next {
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lightbox-counter {
+  position: absolute;
+  bottom: 18px;
+  color: white;
+  font-size: 14px;
 }
 footer {
   background: #1d2c40;
@@ -138,6 +199,19 @@ footer {
   .translation-gallery img {
     height: 190px;
   }
+  .lightbox {
+    padding: 55px 48px;
+  }
+  .lightbox img {
+    max-height: 75vh;
+  }
+  .lightbox button {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+  .lightbox-prev { left: 3px; }
+  .lightbox-next { right: 3px; }
 }
 </style>
 </head>
@@ -241,43 +315,57 @@ footer {
   <h3 data-i18n="galleryTitle">ตัวอย่างผลงานแปล</h3>
   <div class="translation-gallery">
     <div>
-      <a href="IMG_6778.png" target="_blank">
+      <a href="IMG_6778.png" onclick="openLightbox(0); return false;">
         <img src="IMG_6778.png" alt="Translation sample 1">
       </a>
       <p class="gallery-caption">01</p>
     </div>
     <div>
-      <a href="IMG_6779.png" target="_blank">
+      <a href="IMG_6779.png" onclick="openLightbox(1); return false;">
         <img src="IMG_6779.png" alt="Translation sample 2">
       </a>
       <p class="gallery-caption">02</p>
     </div>
     <div>
-      <a href="IMG_6780.png" target="_blank">
+      <a href="IMG_6780.png" onclick="openLightbox(2); return false;">
         <img src="IMG_6780.png" alt="Translation sample 3">
       </a>
       <p class="gallery-caption">03</p>
     </div>
     <div>
-      <a href="IMG_6781.png" target="_blank">
+      <a href="IMG_6781.png" onclick="openLightbox(3); return false;">
         <img src="IMG_6781.png" alt="Translation sample 4">
       </a>
       <p class="gallery-caption">04</p>
     </div>
     <div>
-      <a href="IMG_6782.png" target="_blank">
+      <a href="IMG_6782.png" onclick="openLightbox(4); return false;">
         <img src="IMG_6782.png" alt="Translation sample 5">
       </a>
       <p class="gallery-caption">05</p>
     </div>
     <div>
-      <a href="IMG_6783.png" target="_blank">
+      <a href="IMG_6783.png" onclick="openLightbox(5); return false;">
         <img src="IMG_6783.png" alt="Translation sample 6">
       </a>
       <p class="gallery-caption">06</p>
     </div>
   </div>
 </section>
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close"
+          onclick="closeLightbox()"
+          aria-label="Close">×</button>
+  <button class="lightbox-prev"
+          onclick="changeImage(-1)"
+          aria-label="Previous image">‹</button>
+  <img id="lightbox-image" src="" alt="Translation sample">
+  <button class="lightbox-next"
+          onclick="changeImage(1)"
+          aria-label="Next image">›</button>
+  <div class="lightbox-counter" id="lightbox-counter">1 / 6</div>
+</div>
 <section id="contact">
   <h2 data-i18n="title5">ติดต่อ</h2>
   <p>Email: newpariwat.pp@gmail.com</p>
@@ -447,6 +535,70 @@ function changeLanguage(lang, button) {
   });
   button.classList.add("active");
 }
+/* Lightbox functions */
+const galleryImages = [
+  "IMG_6778.png",
+  "IMG_6779.png",
+  "IMG_6780.png",
+  "IMG_6781.png",
+  "IMG_6782.png",
+  "IMG_6783.png"
+];
+let currentImageIndex = 0;
+let touchStartX = 0;
+function openLightbox(index) {
+  currentImageIndex = index;
+  updateLightbox();
+  document.getElementById("lightbox").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("active");
+  document.body.style.overflow = "";
+}
+function changeImage(direction) {
+  currentImageIndex =
+    (currentImageIndex + direction + galleryImages.length)
+    % galleryImages.length;
+  updateLightbox();
+}
+function updateLightbox() {
+  document.getElementById("lightbox-image").src =
+    galleryImages[currentImageIndex];
+  document.getElementById("lightbox-counter").textContent =
+    (currentImageIndex + 1) + " / " + galleryImages.length;
+}
+/* Close when clicking outside the image */
+document.getElementById("lightbox").addEventListener("click", function(event) {
+  if (event.target === this) {
+    closeLightbox();
+  }
+});
+/* Keyboard controls */
+document.addEventListener("keydown", function(event) {
+  const lightbox = document.getElementById("lightbox");
+  if (!lightbox.classList.contains("active")) return;
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+  if (event.key === "ArrowRight") {
+    changeImage(1);
+  }
+  if (event.key === "ArrowLeft") {
+    changeImage(-1);
+  }
+});
+/* Swipe controls for mobile and iPad */
+document.getElementById("lightbox").addEventListener("touchstart", function(event) {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+document.getElementById("lightbox").addEventListener("touchend", function(event) {
+  const touchEndX = event.changedTouches[0].screenX;
+  const difference = touchEndX - touchStartX;
+  if (Math.abs(difference) > 50) {
+    changeImage(difference < 0 ? 1 : -1);
+  }
+}, { passive: true });
 </script>
 </body>
 </html>
