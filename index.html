@@ -1,12 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pariwat Phophaet | Japanese Interpreter</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -14,86 +17,149 @@ body {
   color: #263445;
   line-height: 1.8;
 }
+
 header {
   background: #1d2c40;
   color: white;
   text-align: center;
-  padding: 65px 20px;
+  padding: 45px 20px;
 }
-header h1 { margin: 0; font-size: 32px; }
-header p { color: #d5dfeb; }
+
+.profile-photo {
+  width: 140px;
+  height: 170px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  border: 3px solid white;
+  display: block;
+  margin: 0 auto 18px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+header p {
+  color: #d5dfeb;
+  margin: 5px 0;
+}
+
+.language-switch {
+  background: #142235;
+  padding: 12px;
+  text-align: center;
+}
+
+.language-switch button {
+  border: 1px solid #8796a9;
+  background: transparent;
+  color: white;
+  padding: 8px 16px;
+  margin: 4px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.language-switch button.active {
+  background: white;
+  color: #1d2c40;
+  font-weight: bold;
+}
+
 nav {
   text-align: center;
-  padding: 15px;
+  padding: 15px 8px;
   background: white;
   position: sticky;
   top: 0;
+  z-index: 10;
 }
+
 nav a {
   color: #263445;
   text-decoration: none;
-  margin: 0 12px;
+  margin: 0 10px;
   font-size: 14px;
 }
+
 main {
   max-width: 850px;
   margin: 35px auto;
   padding: 0 20px;
 }
+
 section {
   background: white;
   padding: 25px;
   margin-bottom: 20px;
   border-radius: 12px;
 }
+
 h2 {
   color: #1d4265;
   border-bottom: 2px solid #e7edf3;
   padding-bottom: 8px;
 }
+
 footer {
   background: #1d2c40;
   color: white;
   text-align: center;
   padding: 20px;
 }
-</style>
-<style>
-.profile-photo {
-  width: 130px;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 12px;
-  display: block;
-  margin-bottom: 15px;
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 24px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 4px 7px;
+  }
+
+  section {
+    padding: 20px;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<img src="IMG_2352.jpeg" alt="Pariwat PHOPHAET" class="profile-photo">
-
-<h1>PARIWAT PHOPHAET</h1>
-
 <header>
+  <img src="IMG_2352.jpeg"
+       alt="Pariwat Phophaet"
+       class="profile-photo">
+
   <h1>PARIWAT PHOPHAET</h1>
-  <p>Japanese – Thai Interpreter</p>
+
+  <p data-i18n="job">Japanese – Thai Interpreter</p>
   <p>日本語・タイ語 通訳</p>
 </header>
 
+<div class="language-switch">
+  <button class="active" onclick="changeLanguage('th', this)">🇹🇭 ไทย</button>
+  <button onclick="changeLanguage('en', this)">🇬🇧 English</button>
+  <button onclick="changeLanguage('ja', this)">🇯🇵 日本語</button>
+</div>
+
 <nav>
-  <a href="#about">Profile</a>
-  <a href="#experience">Experience</a>
-  <a href="#education">Education</a>
-  <a href="#skills">Skills</a>
-  <a href="#contact">Contact</a>
+  <a href="#about" data-i18n="nav1">Profile</a>
+  <a href="#experience" data-i18n="nav2">Experience</a>
+  <a href="#education" data-i18n="nav3">Education</a>
+  <a href="#skills" data-i18n="nav4">Skills</a>
+  <a href="#contact" data-i18n="nav5">Contact</a>
 </nav>
 
 <main>
 
 <section id="about">
-  <h2>Profile | ประวัติส่วนตัว</h2>
-  <p>
+  <h2 data-i18n="title1">ประวัติส่วนตัว</h2>
+  <p data-i18n="about">
     ผมมีประสบการณ์ด้านการแปลและล่ามภาษาญี่ปุ่น
     ในโรงงานอุตสาหกรรม มีหน้าที่สนับสนุนการสื่อสาร
     ระหว่างพนักงานชาวญี่ปุ่นและชาวไทย
@@ -102,44 +168,44 @@ footer {
 </section>
 
 <section id="experience">
-  <h2>Work Experience | ประสบการณ์ทำงาน</h2>
+  <h2 data-i18n="title2">ประสบการณ์ทำงาน</h2>
 
   <h3>Thai SUKENO</h3>
-  <p>Japanese Interpreter</p>
+  <p data-i18n="position">ล่ามภาษาญี่ปุ่น</p>
   <ul>
-    <li>แปลและล่ามภาษาญี่ปุ่น-ไทย</li>
-    <li>สนับสนุนการสื่อสารภายในโรงงาน</li>
-    <li>แปลเอกสารและประสานงานระหว่างแผนก</li>
+    <li data-i18n="work1">แปลและล่ามภาษาญี่ปุ่น-ไทย</li>
+    <li data-i18n="work2">สนับสนุนการสื่อสารภายในโรงงาน</li>
+    <li data-i18n="work3">แปลเอกสารและประสานงานระหว่างแผนก</li>
   </ul>
 
   <h3>Thai TAKEDA</h3>
-  <p>Japanese Interpreter</p>
+  <p data-i18n="position">ล่ามภาษาญี่ปุ่น</p>
   <ul>
-    <li>สนับสนุนการสื่อสารระหว่างหัวหน้างานชาวญี่ปุ่นและพนักงานไทย</li>
-    <li>ช่วยประสานงานและแปลภาษาในหน้างาน</li>
+    <li data-i18n="work4">สนับสนุนการสื่อสารระหว่างหัวหน้างานชาวญี่ปุ่นและพนักงานไทย</li>
+    <li data-i18n="work5">ช่วยประสานงานและแปลภาษาในหน้างาน</li>
   </ul>
 </section>
 
 <section id="education">
-  <h2>Education | การศึกษา</h2>
+  <h2 data-i18n="title3">การศึกษา</h2>
   <p>Ramkhamhaeng University</p>
-  <p>Faculty of Humanities – Japanese Major</p>
+  <p data-i18n="education">คณะมนุษยศาสตร์ สาขาวิชาภาษาญี่ปุ่น</p>
 </section>
 
 <section id="skills">
-  <h2>Skills | ความสามารถ</h2>
+  <h2 data-i18n="title4">ความสามารถ</h2>
   <ul>
-    <li>Japanese – Thai Translation</li>
-    <li>Japanese – Thai Interpretation</li>
-    <li>Factory Communication</li>
-    <li>Document Translation</li>
+    <li data-i18n="skill1">การแปลภาษาญี่ปุ่น-ไทย</li>
+    <li data-i18n="skill2">การล่ามภาษาญี่ปุ่น-ไทย</li>
+    <li data-i18n="skill3">การสื่อสารในโรงงาน</li>
+    <li data-i18n="skill4">การแปลเอกสาร</li>
     <li>Microsoft Excel</li>
     <li>JLPT N2</li>
   </ul>
 </section>
 
 <section id="contact">
-  <h2>Contact | ติดต่อ</h2>
+  <h2 data-i18n="title5">ติดต่อ</h2>
   <p>Email: newpariwat.pp@gmail.com</p>
   <p>Phone: 0873135123</p>
 </section>
@@ -149,6 +215,105 @@ footer {
 <footer>
   © 2026 Pariwat Phophaet | Personal Resume
 </footer>
+
+<script>
+const translations = {
+  th: {
+    job: "ล่ามภาษาญี่ปุ่น – ไทย",
+    nav1: "ประวัติส่วนตัว",
+    nav2: "ประสบการณ์ทำงาน",
+    nav3: "การศึกษา",
+    nav4: "ความสามารถ",
+    nav5: "ติดต่อ",
+    title1: "ประวัติส่วนตัว",
+    title2: "ประสบการณ์ทำงาน",
+    title3: "การศึกษา",
+    title4: "ความสามารถ",
+    title5: "ติดต่อ",
+    about: "ผมมีประสบการณ์ด้านการแปลและล่ามภาษาญี่ปุ่นในโรงงานอุตสาหกรรม มีหน้าที่สนับสนุนการสื่อสารระหว่างพนักงานชาวญี่ปุ่นและชาวไทย รวมถึงการแปลเอกสารและประสานงานระหว่างแผนก",
+    position: "ล่ามภาษาญี่ปุ่น",
+    work1: "แปลและล่ามภาษาญี่ปุ่น-ไทย",
+    work2: "สนับสนุนการสื่อสารภายในโรงงาน",
+    work3: "แปลเอกสารและประสานงานระหว่างแผนก",
+    work4: "สนับสนุนการสื่อสารระหว่างหัวหน้างานชาวญี่ปุ่นและพนักงานไทย",
+    work5: "ช่วยประสานงานและแปลภาษาในหน้างาน",
+    education: "คณะมนุษยศาสตร์ สาขาวิชาภาษาญี่ปุ่น",
+    skill1: "การแปลภาษาญี่ปุ่น-ไทย",
+    skill2: "การล่ามภาษาญี่ปุ่น-ไทย",
+    skill3: "การสื่อสารในโรงงาน",
+    skill4: "การแปลเอกสาร"
+  },
+
+  en: {
+    job: "Japanese – Thai Interpreter",
+    nav1: "Profile",
+    nav2: "Experience",
+    nav3: "Education",
+    nav4: "Skills",
+    nav5: "Contact",
+    title1: "Profile",
+    title2: "Work Experience",
+    title3: "Education",
+    title4: "Skills",
+    title5: "Contact",
+    about: "Experienced in Japanese translation and interpretation in manufacturing environments. Responsible for supporting communication between Japanese and Thai employees, translating documents, and coordinating between departments.",
+    position: "Japanese Interpreter",
+    work1: "Japanese–Thai translation and interpretation",
+    work2: "Supported communication within the factory",
+    work3: "Translated documents and coordinated between departments",
+    work4: "Supported communication between Japanese supervisors and Thai employees",
+    work5: "Assisted with on-site coordination and interpretation",
+    education: "Faculty of Humanities, Japanese Major",
+    skill1: "Japanese–Thai Translation",
+    skill2: "Japanese–Thai Interpretation",
+    skill3: "Factory Communication",
+    skill4: "Document Translation"
+  },
+
+  ja: {
+    job: "日本語・タイ語通訳",
+    nav1: "プロフィール",
+    nav2: "職務経歴",
+    nav3: "学歴",
+    nav4: "スキル",
+    nav5: "連絡先",
+    title1: "プロフィール",
+    title2: "職務経歴",
+    title3: "学歴",
+    title4: "スキル",
+    title5: "連絡先",
+    about: "製造工場で日本語の翻訳・通訳の経験があります。日本人スタッフとタイ人スタッフのコミュニケーションをサポートし、書類の翻訳や部署間の連絡・調整を担当しました。",
+    position: "日本語通訳",
+    work1: "日本語・タイ語の翻訳と通訳",
+    work2: "工場内のコミュニケーションをサポート",
+    work3: "書類の翻訳と部署間の連絡・調整",
+    work4: "日本人の上司とタイ人スタッフのコミュニケーションをサポート",
+    work5: "現場での連絡・調整と通訳をサポート",
+    education: "人文学部 日本語学科",
+    skill1: "日本語・タイ語翻訳",
+    skill2: "日本語・タイ語通訳",
+    skill3: "工場内コミュニケーション",
+    skill4: "書類翻訳"
+  }
+};
+
+function changeLanguage(lang, button) {
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (translations[lang][key]) {
+      element.textContent = translations[lang][key];
+    }
+  });
+
+  document.querySelectorAll(".language-switch button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+</script>
 
 </body>
 </html>
