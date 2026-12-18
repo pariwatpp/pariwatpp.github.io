@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pariwat Phophaet | Japanese Interpreter</title>
-
 <style>
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -15,14 +13,12 @@ body {
   color: #263445;
   line-height: 1.8;
 }
-
 header {
   background: #1d2c40;
   color: white;
   text-align: center;
   padding: 45px 20px;
 }
-
 .profile-photo {
   width: 140px;
   height: 170px;
@@ -33,16 +29,13 @@ header {
   display: block;
   margin: 0 auto 18px;
 }
-
 header h1 { margin: 0; font-size: 30px; }
 header p { color: #d5dfeb; margin: 5px 0; }
-
 .language-switch {
   background: #142235;
   padding: 12px;
   text-align: center;
 }
-
 .language-switch button {
   border: 1px solid #8796a9;
   background: transparent;
@@ -53,13 +46,11 @@ header p { color: #d5dfeb; margin: 5px 0; }
   cursor: pointer;
   font-size: 14px;
 }
-
 .language-switch button.active {
   background: white;
   color: #1d2c40;
   font-weight: bold;
 }
-
 nav {
   text-align: center;
   padding: 15px 8px;
@@ -68,49 +59,71 @@ nav {
   top: 0;
   z-index: 10;
 }
-
 nav a {
   color: #263445;
   text-decoration: none;
   margin: 0 10px;
   font-size: 14px;
 }
-
 main {
   max-width: 850px;
   margin: 35px auto;
   padding: 0 20px;
 }
-
 section {
   background: white;
   padding: 25px;
   margin-bottom: 20px;
   border-radius: 12px;
 }
-
 h2 {
   color: #1d4265;
   border-bottom: 2px solid #e7edf3;
   padding-bottom: 8px;
 }
-
 .company { margin-top: 25px; }
 .company h3 { margin-bottom: 2px; }
-
 .period {
   color: #64748b;
   margin-top: 0;
   font-size: 14px;
 }
-
+/* Translation portfolio gallery */
+.translation-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+.translation-gallery a {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f3f5f8;
+  border: 1px solid #e7edf3;
+}
+.translation-gallery img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+.translation-gallery a:hover img {
+  transform: scale(1.04);
+}
+.gallery-caption {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 6px;
+}
 footer {
   background: #1d2c40;
   color: white;
   text-align: center;
   padding: 20px;
 }
-
 @media (max-width: 600px) {
   header h1 { font-size: 24px; }
   nav a {
@@ -118,28 +131,30 @@ footer {
     margin: 4px 7px;
   }
   section { padding: 20px; }
+  .translation-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .translation-gallery img {
+    height: 190px;
+  }
 }
 </style>
 </head>
-
 <body>
-
 <header>
   <img src="IMG_8618.png"
        alt="Pariwat Phophaet"
        class="profile-photo">
-
   <h1>PARIWAT PHOPHAET</h1>
   <p data-i18n="job">ล่ามภาษาญี่ปุ่น – ไทย</p>
   <p>日本語・タイ語 通訳</p>
 </header>
-
 <div class="language-switch">
   <button class="active" onclick="changeLanguage('th', this)">🇹🇭 ไทย</button>
   <button onclick="changeLanguage('en', this)">🇬🇧 English</button>
   <button onclick="changeLanguage('ja', this)">🇯🇵 日本語</button>
 </div>
-
 <nav>
   <a href="#about" data-i18n="nav1">ประวัติส่วนตัว</a>
   <a href="#experience" data-i18n="nav2">ประสบการณ์ทำงาน</a>
@@ -148,9 +163,7 @@ footer {
   <a href="#translation" data-i18n="nav6">งานแปลเพิ่มเติม</a>
   <a href="#contact" data-i18n="nav5">ติดต่อ</a>
 </nav>
-
 <main>
-
 <section id="about">
   <h2 data-i18n="title1">ประวัติส่วนตัว</h2>
   <p data-i18n="about">
@@ -159,10 +172,8 @@ footer {
     รวมถึงการแปลเอกสารและประสานงานระหว่างแผนก
   </p>
 </section>
-
 <section id="experience">
   <h2 data-i18n="title2">ประสบการณ์ทำงาน</h2>
-
   <div class="company">
     <h3>Thai SUKENO</h3>
     <p class="period" data-i18n="sukenoDate">ตุลาคม 2565 – ตุลาคม 2566</p>
@@ -176,7 +187,6 @@ footer {
       <li data-i18n="sukeno6">ประสานงานระหว่างแผนกเพื่อให้งานผลิตเสร็จตามกำหนดการ</li>
     </ul>
   </div>
-
   <div class="company">
     <h3>Thai TAKEDA</h3>
     <p class="period" data-i18n="takedaDate">สิงหาคม 2567 – ตุลาคม 2567</p>
@@ -189,7 +199,6 @@ footer {
       <li data-i18n="takeda5">แปลและสื่อสารทางอีเมลระหว่างผู้เกี่ยวข้อง</li>
     </ul>
   </div>
-
   <div class="company">
     <h3 data-i18n="businessName">ธุรกิจส่วนตัว – ร้านซักอบผ้า</h3>
     <p class="period" data-i18n="businessDate">ตุลาคม 2567 – ปัจจุบัน</p>
@@ -203,13 +212,11 @@ footer {
     </ul>
   </div>
 </section>
-
 <section id="education">
   <h2 data-i18n="title3">การศึกษา</h2>
   <p>Ramkhamhaeng University</p>
   <p data-i18n="education">คณะมนุษยศาสตร์ สาขาวิชาภาษาญี่ปุ่น</p>
 </section>
-
 <section id="skills">
   <h2 data-i18n="title4">ความสามารถ</h2>
   <ul>
@@ -221,7 +228,6 @@ footer {
     <li>JLPT N2</li>
   </ul>
 </section>
-
 <section id="translation">
   <h2 data-i18n="title6">งานแปลเพิ่มเติม</h2>
   <p data-i18n="translationIntro">
@@ -232,20 +238,55 @@ footer {
     <li data-i18n="translation2">ฝึกแปลบทสนทนาและจัดทำคำบรรยายซับไตเติลอนิเมะ</li>
     <li data-i18n="translation3">ฝึกเลือกใช้ภาษาไทยให้เป็นธรรมชาติและเหมาะสมกับบริบทของบทสนทนา</li>
   </ul>
+  <h3 data-i18n="galleryTitle">ตัวอย่างผลงานแปล</h3>
+  <div class="translation-gallery">
+    <div>
+      <a href="IMG_6778.png" target="_blank">
+        <img src="IMG_6778.png" alt="Translation sample 1">
+      </a>
+      <p class="gallery-caption">01</p>
+    </div>
+    <div>
+      <a href="IMG_6779.png" target="_blank">
+        <img src="IMG_6779.png" alt="Translation sample 2">
+      </a>
+      <p class="gallery-caption">02</p>
+    </div>
+    <div>
+      <a href="IMG_6780.png" target="_blank">
+        <img src="IMG_6780.png" alt="Translation sample 3">
+      </a>
+      <p class="gallery-caption">03</p>
+    </div>
+    <div>
+      <a href="IMG_6781.png" target="_blank">
+        <img src="IMG_6781.png" alt="Translation sample 4">
+      </a>
+      <p class="gallery-caption">04</p>
+    </div>
+    <div>
+      <a href="IMG_6782.png" target="_blank">
+        <img src="IMG_6782.png" alt="Translation sample 5">
+      </a>
+      <p class="gallery-caption">05</p>
+    </div>
+    <div>
+      <a href="IMG_6783.png" target="_blank">
+        <img src="IMG_6783.png" alt="Translation sample 6">
+      </a>
+      <p class="gallery-caption">06</p>
+    </div>
+  </div>
 </section>
-
 <section id="contact">
   <h2 data-i18n="title5">ติดต่อ</h2>
   <p>Email: newpariwat.pp@gmail.com</p>
   <p>Phone: 0873135123</p>
 </section>
-
 </main>
-
 <footer>
   © 2026 Pariwat Phophaet | Personal Resume
 </footer>
-
 <script>
 const translations = {
   th: {
@@ -293,9 +334,9 @@ const translations = {
     translationIntro: "ฝึกฝนทักษะการแปลภาษาญี่ปุ่นด้วยตนเองผ่านสื่อบันเทิง",
     translation1: "ฝึกแปลมังงะภาษาญี่ปุ่นเป็นภาษาไทย",
     translation2: "ฝึกแปลบทสนทนาและจัดทำคำบรรยายซับไตเติลอนิเมะ",
-    translation3: "ฝึกเลือกใช้ภาษาไทยให้เป็นธรรมชาติและเหมาะสมกับบริบทของบทสนทนา"
+    translation3: "ฝึกเลือกใช้ภาษาไทยให้เป็นธรรมชาติและเหมาะสมกับบริบทของบทสนทนา",
+    galleryTitle: "ตัวอย่างผลงานแปล"
   },
-
   en: {
     job: "Japanese – Thai Interpreter",
     nav1: "Profile",
@@ -341,9 +382,9 @@ const translations = {
     translationIntro: "Self-directed Japanese translation practice through entertainment media.",
     translation1: "Practiced translating Japanese manga into Thai.",
     translation2: "Practiced translating anime dialogue and creating subtitles.",
-    translation3: "Focused on natural Thai expressions and contextual accuracy."
+    translation3: "Focused on natural Thai expressions and contextual accuracy.",
+    galleryTitle: "Translation Samples"
   },
-
   ja: {
     job: "日本語・タイ語通訳",
     nav1: "プロフィール",
@@ -389,27 +430,23 @@ const translations = {
     translationIntro: "エンターテインメント作品を通じて、日本語の翻訳を自主的に練習。",
     translation1: "日本語の漫画をタイ語に翻訳する練習。",
     translation2: "アニメのセリフの翻訳や字幕作成の練習。",
-    translation3: "会話の文脈に合わせた自然で分かりやすいタイ語表現を意識。"
+    translation3: "会話の文脈に合わせた自然で分かりやすいタイ語表現を意識。",
+    galleryTitle: "翻訳サンプル"
   }
 };
-
 function changeLanguage(lang, button) {
   document.documentElement.lang = lang;
-
   document.querySelectorAll("[data-i18n]").forEach(element => {
     const key = element.getAttribute("data-i18n");
     if (translations[lang][key]) {
       element.textContent = translations[lang][key];
     }
   });
-
   document.querySelectorAll(".language-switch button").forEach(btn => {
     btn.classList.remove("active");
   });
-
   button.classList.add("active");
 }
 </script>
-
 </body>
 </html>
